@@ -3,11 +3,14 @@
 {% block content %}
 <div class="p-5 mb-4 rounded-3 hero">
   <div class="container-fluid py-3">
-    <h1 class="display-5 fw-bold">Yum Yum Coffee</h1>
+    <h1 class="display-5 fw-bold">Roasted this week. Deployed Oct 7</h1>
     <p class="col-md-8 fs-5">Eight coffees, roasted in small batches in New Brunswick and delivered to cafés,
       restaurants and grocers across central New Jersey — and to your door.</p>
     <a class="btn btn-scarlet btn-lg" href="{% url 'catalog' %}">See the catalog</a>
     <a class="btn btn-outline-dark btn-lg ms-2" href="{% url 'contact' %}">Wholesale inquiries</a>
+    {% if not user.is_authenticated %}
+    <a class="btn btn-outline-dark btn-lg ms-2" href="{% url 'account_login' %}">Sign in with GitHub</a>
+    {% endif %}
   </div>
 </div>
 

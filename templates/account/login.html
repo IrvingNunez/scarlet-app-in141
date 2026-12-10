@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Sign in — Scarlet Roasters{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <h1 class="h2 mb-3">Sign in</h1>
+    <p>Use your GitHub account to sign in to Scarlet Roasters.</p>
+    <form method="post" action="{% provider_login_url 'github' %}">
+      {% csrf_token %}
+      <button class="btn btn-dark btn-lg w-100" type="submit">Continue with GitHub</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

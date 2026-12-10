@@ -25,6 +25,17 @@
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}" href="{% url 'catalog' %}">Catalog</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
           <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item"><span class="navbar-text px-2">Hi, {{ user.get_short_name|default:user.username }}</span></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'account_logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button class="nav-link border-0 bg-transparent" type="submit">Sign out</button>
+            </form>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'account_login' %}">Sign in</a></li>
+          {% endif %}
         </ul>
       </div>
     </div>
